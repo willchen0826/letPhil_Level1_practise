@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --background-light: #ecf0f1;
+    --text-color: #333;
+    --white: #fff;
+}
+
+/* Reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;   /* 行高 */
+}
+
+/* Header*/
+header {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;    /* 用完flex以后元素变成横着排列 */
+    justify-content: center;   /* 表示整个菜单list 居中 */
+    gap: 20px;   /* item之间gap 20px */
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 10px;
+    font-weight: bold;
+}
+
+nav a:hover{
+    color: var(--secondary-color);
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 20px auto;   /* 上下20px，左右自动；浏览器自动，左右居中；所以整个网页永远在中间*/
+    padding: 20px;
+
+}
+
+main{
+    flex: 2;    /* 占两份 */
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);  /* X偏移，Y偏移，模糊，颜色 */
+}
+
+aside {
+    flex: 1;  /* 占1份 */
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+}
+
+/* section */
+h1, h2, h3 {
+    color: var(--primary-color);
+}
+
+article {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-left: 5px solid var(--secondary-color);
+    background: var(--white);
+}
+
+article img {
+    width: 100%; /* 图片永远占满article */
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+iframe {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Sidebar */
+aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside ul li {
+    margin: 10px 0;
+}
+
+aside a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease;  /* 0.3 秒慢慢变色*/
+}
+
+aside a:hover{
+    color: var(--accent-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background: var(--white);
+    transition: color 0.3 ease;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {     /* 平板 从横着变成竖着 */
+    .container {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {    /* 手机 - 变得不要太挤*/
+    header {
+        font-size: 14px;
+    }
+
+    article {
+        padding: 15px;
+    }
+}
